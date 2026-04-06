@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTHEBOX.PROD — Audiovisuelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a5e28;
+    --black: #080808;
+    --dark: #111111;
+    --surface: #161616;
+    --text: #e8e4dc;
+    --muted: #7a776e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .nav-logo img {
+    height: 44px;
+    width: 44px;
+    object-fit: contain;
+    filter: brightness(1.1);
+  }
+
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--text);
+  }
+
+  .nav-brand span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 70%),
+      var(--black);
+  }
+
+  .hero-img-wrap {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-54%);
+    width: 55%;
+    max-width: 780px;
+    opacity: 0.55;
+    mask-image: linear-gradient(to left, rgba(0,0,0,0.8) 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.8) 30%, transparent 100%);
+  }
+
+  .hero-img-wrap img {
+    width: 100%;
+    display: block;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+    color: var(--text);
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(232,228,220,0.6);
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pill {
+    border: 1px solid rgba(201,168,76,0.35);
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 100px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-hint svg { opacity: 0.5; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 100px 48px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 56px;
+    color: var(--text);
+  }
+
+  /* ─── MEDIA GRID ─── */
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .media-card {
+    position: relative;
+    background: var(--surface);
+    overflow: hidden;
+    aspect-ratio: 9/16;
+    cursor: pointer;
+  }
+
+  .media-card iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+    transform: scale(1.02);
+  }
+
+  .media-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.7) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    z-index: 10;
+  }
+
+  .media-card:hover .media-card-overlay {
+    opacity: 1;
+  }
+
+  .media-card:hover iframe {
+    pointer-events: auto;
+  }
+
+  .play-hint {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .play-hint svg { width: 16px; height: 16px; }
+
+  /* ─── WHO WE ARE ─── */
+  .about-wrap {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-img-frame {
+    position: relative;
+  }
+
+  .about-img-frame::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    right: 12px;
+    bottom: 12px;
+    border: 1px solid var(--gold-dim);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .about-img-frame img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%) contrast(1.05);
+  }
+
+  .about-text { max-width: 520px; }
+
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.85;
+    color: rgba(232,228,220,0.7);
+    margin-bottom: 32px;
+  }
+
+  .about-stat-row {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,168,76,0.18);
+  }
+
+  .about-stat span {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .about-stat p {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    margin-bottom: 24px;
+  }
+
+  .contact-info p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 360px;
+    margin-bottom: 40px;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: var(--surface);
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--gold-dim);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .contact-link-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-link-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--gold);
+  }
+
+  /* ─── FORM ─── */
+  .contact-form {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 40px;
+  }
+
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    margin-bottom: 32px;
+    color: var(--gold-light);
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    border-color: var(--gold-dim);
+  }
+
+  .form-select {
+    background: rgba(255,255,255,0.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a5e28' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center;
+    cursor: pointer;
+  }
+
+  .form-select option { background: #1a1a1a; }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .form-btn {
+    width: 100%;
+    background: var(--gold);
+    color: #000;
+    border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    padding: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 8px;
+  }
+
+  .form-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.25), transparent);
+    margin: 0 48px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  footer span { color: var(--gold-dim); }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 0 24px 70px; }
+    .hero-img-wrap { display: none; }
+    .hero-title { font-size: clamp(48px, 13vw, 80px); }
+    .media-grid { grid-template-columns: 1fr 1fr; }
+    .about-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .about-img-frame { max-width: 320px; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .divider { margin: 0 24px; }
+    footer { padding: 30px 24px; flex-direction: column; gap: 10px; text-align: center; }
+  }
+
+  @media (max-width: 520px) {
+    .media-grid { grid-template-columns: 1fr; }
+    .hero-pills { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://i.imgur.com/placeholder.png" id="logo-img" alt="INTHEBOX.PROD logo"
+      onerror="this.style.display='none'">
+    <span class="nav-brand">INTHEBOX<span>.</span>PROD</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img-wrap">
+    <img src="/mnt/user-data/uploads/Firefly_Gemini_Flash_garde_ce_qui_est_écris_mais_limage_est_bien_9577.png"
+         alt="INTHEBOX.PROD camera setup" id="hero-img">
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Production Audiovisuelle</div>
+    <h1 class="hero-title">Votre vision,<br><em>notre</em><br>expertise.</h1>
+    <p class="hero-sub">Des contenus qui captivent — de la conception à la réalisation.</p>
+    <div class="hero-pills">
+      <span class="pill">Corpo</span>
+      <span class="pill">Mariage</span>
+      <span class="pill">Événementielle</span>
+      <span class="pill">Shooting Photo</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+      <rect x="1" y="1" width="12" height="18" rx="6" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="7" cy="6" r="1.5" fill="currentColor"/>
+    </svg>
+    Défiler
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VISUAL PROJECTS -->
+<section id="projects">
+  <div class="section-label fade-up">01 — Réalisations</div>
+  <h2 class="section-title fade-up">Visual Projects</h2>
+  <div class="media-grid fade-up">
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/tv/CUNfu3vseC7/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/tv/CJ_DcVuFqbi/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/tv/CfChsSMI70r/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ON SET -->
+<section>
+  <div class="section-label fade-up">02 — Backstage</div>
+  <h2 class="section-title fade-up">On Set</h2>
+  <div class="media-grid fade-up">
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/reel/CqOVJdoIliD/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/reel/CupppVKIwJo/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/p/C4gFsGsouJR/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REAL CLIENT WORK -->
+<section>
+  <div class="section-label fade-up">03 — Clients</div>
+  <h2 class="section-title fade-up">Real Client Work</h2>
+  <div class="media-grid fade-up" style="grid-template-columns: repeat(2,1fr); max-width: 860px;">
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/p/CfCgUBCI-0F/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/p/CIdFIZQlEBp/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COLOR GRADING -->
+<section>
+  <div class="section-label fade-up">04 — Post-production</div>
+  <h2 class="section-title fade-up">Color Grading</h2>
+  <div class="media-grid fade-up">
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/reel/CbfBTX8oK9l/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/reel/CbdIC9goGsN/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+    <div class="media-card">
+      <iframe src="https://www.instagram.com/reel/CbXz_5qoEWN/embed" allowfullscreen scrolling="no" loading="lazy"></iframe>
+      <div class="media-card-overlay"><span class="play-hint"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Voir</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHO WE ARE -->
+<section id="about">
+  <div class="section-label fade-up">05 — Identité</div>
+  <h2 class="section-title fade-up">Qui sommes-nous ?</h2>
+  <div class="about-wrap">
+    <div class="about-img-frame fade-up">
+      <img src="https://www.instagram.com/p/CQBFJUlBcy7/media/?size=l"
+           alt="Équipe INTHEBOX.PROD"
+           onerror="this.src='https://images.unsplash.com/photo-1543961774-21c6d43a4aef?w=600&q=80'">
+    </div>
+    <div class="about-text fade-up">
+      <div class="section-label" style="margin-bottom:20px;">IntheBox.Prod</div>
+      <p>
+        Chez IntheBox, nous transformons vos idées en contenus visuels impactants.
+        De la conception à la réalisation, nous vous guidons pas à pas avec des conseils
+        pro pour booster la visibilité de vos projets.
+      </p>
+      <p>
+        Avec nous, vos réalisations ne passent jamais inaperçues.
+      </p>
+      <div class="about-stat-row">
+        <div class="about-stat">
+          <span>4+</span>
+          <p>Ans d'expérience</p>
+        </div>
+        <div class="about-stat">
+          <span>100%</span>
+          <p>Sur-mesure</p>
+        </div>
+        <div class="about-stat">
+          <span>↗</span>
+          <p>Visibilité garantie</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label fade-up">06 — Parlons-en</div>
+  <div class="contact-wrap">
+    <div class="contact-info fade-up">
+      <h2>Travaillons<br><em style="font-style:italic;color:var(--gold)">ensemble.</em></h2>
+      <p>Un projet en tête ? Contactez-nous directement ou remplissez le formulaire et nous vous recontactons rapidement.</p>
+      <div class="contact-links">
+        <a href="mailto:inthebox.dz@gmail.com" class="contact-link">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          inthebox.dz@gmail.com
+        </a>
+        <a href="https://www.instagram.com/inthebox.prod" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          @inthebox.prod
+        </a>
+        <a href="https://www.youtube.com/@inthebox.prod" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </div>
+          YouTube — INTHEBOX.PROD
+        </a>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form fade-up">
+      <div class="form-title">Envoyez-nous un message</div>
+      <div class="form-group">
+        <label class="form-label" for="email">Votre email</label>
+        <input class="form-input" type="email" id="email" placeholder="votre@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="project">Type de projet</label>
+        <select class="form-select" id="project">
+          <option value="" disabled selected>Sélectionner…</option>
+          <option>Clip musical / Vidéo</option>
+          <option>Shooting photo</option>
+          <option>Événementielle</option>
+          <option>Mariage</option>
+          <option>Corporate</option>
+          <option>Color Grading</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="message">Votre message</label>
+        <textarea class="form-textarea" id="message" placeholder="Décrivez votre projet…"></textarea>
+      </div>
+      <button class="form-btn" onclick="sendMail()">Envoyer le message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="divider"></div>
+<footer>
+  <span>© 2024 INTHEBOX.PROD</span>
+  <span>Audiovisuelle · Paris & International</span>
+</footer>
+
+<script>
+  // Embed logo from uploaded image
+  (function() {
+    const logoImg = document.getElementById('logo-img');
+    // The hero image is the brand image — use it as the source
+    logoImg.src = 'data:image/png;base64,'; // fallback: hidden via onerror
+    // Try to load the hero image for nav too
+    const heroImg = document.getElementById('hero-img');
+    if (heroImg) {
+      logoImg.src = heroImg.src;
+      logoImg.style.display = 'block';
+    }
+  })();
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 0.1 + 's';
+    observer.observe(el);
+  });
+
+  // Mail form
+  function sendMail() {
+    const email = document.getElementById('email').value;
+    const project = document.getElementById('project').value;
+    const message = document.getElementById('message').value;
+    if (!email) { alert('Veuillez entrer votre email.'); return; }
+    const subject = encodeURIComponent('Demande de projet — ' + (project || 'INTHEBOX.PROD'));
+    const body = encodeURIComponent(`Email client : ${email}\nType de projet : ${project}\n\nMessage :\n${message}`);
+    window.location.href = `mailto:inthebox.dz@gmail.com?subject=${subject}&body=${body}`;
+  }
+</script>
+</body>
+</html>
